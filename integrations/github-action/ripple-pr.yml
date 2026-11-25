@@ -11,7 +11,7 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install git+https://github.com/<YOUR_ORG>/ripple.git#subdirectory=backend   # or vendor backend/app
+      - run: pip install git+https://github.com/<Prasad Mediboina>/ripple.git#subdirectory=backend   # or vendor backend/app
       - run: python -m app.cli analyze --base origin/${{ github.base_ref }} --head HEAD --output ripple.md
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: gh pr comment ${{ github.event.pull_request.number }} --body-file ripple.md
