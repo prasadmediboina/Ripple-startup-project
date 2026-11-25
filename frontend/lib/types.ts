@@ -1,0 +1,14 @@
+export type Step = { source_id: string; target_id: string; relation: string; evidence: string; resolution: string };
+export type Change = { node_id: string; kind: "added" | "modified" | "removed"; node_type: string; file_path: string; name: string };
+export type Finding = { changed_node_id: string; affected_node_id: string; affected_name: string; affected_file: string;
+  depth: number; path: Step[]; confidence: "high" | "medium" | "low"; reason: string; is_test: boolean; status: string };
+export type TestRec = { test_node_id: string; test_name: string; file_path: string; reason: string; covers: string[] };
+export type Report = { summary: { changed_elements: number; potentially_affected: number; recommended_tests: number; coverage_gaps: number };
+  changes: Change[]; findings: Finding[]; explanations: Record<string, string>; tests: TestRec[]; coverage_gaps: string[];
+  unknowns: string[]; not_analyzed: string[]; limitations: string[] };
+export type AnalysisRow = { id: string; status: string; created_at: string; pr_number: number; title: string; repository: string;
+  summary: Report["summary"] | null };
+export type Repo = { id: string; name: string; full_name: string | null; last_indexed_sha: string | null; source: string };
+export type DashboardData = { repositories: number; analyses_completed: number; changed_elements: number; potentially_affected: number;
+  coverage_gaps: number; feedback: Record<string, number>; measured_precision: number | null };
+export type Usage = { plan: string; period: string; analyses: number; limits: { repositories: number | null; analyses_per_month: number | null } };
